@@ -1,0 +1,280 @@
+{\rtf1\ansi\ansicpg1251\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 LucidaGrande;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ru">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u1057 \u1086 \u1074 \u1088 \u1077 \u1084 \u1077 \u1085 \u1085 \u1099 \u1081  \u1082 \u1072 \u1083 \u1100 \u1082 \u1091 \u1083 \u1103 \u1090 \u1086 \u1088 </title>\
+    <style>\
+        :root \{\
+            --primary: #5b6bf0;\
+            --secondary: #7e53eb;\
+            --dark: #2c2c54;\
+            --light: #f5f5f5;\
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);\
+            --transition: all 0.3s ease;\
+        \}\
+        \
+        * \{\
+            margin: 0;\
+            padding: 0;\
+            box-sizing: border-box;\
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\
+        \}\
+        \
+        body \{\
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);\
+            min-height: 100vh;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+            padding: 20px;\
+        \}\
+        \
+        .calculator \{\
+            background-color: white;\
+            border-radius: 20px;\
+            box-shadow: var(--shadow);\
+            width: 320px;\
+            overflow: hidden;\
+        \}\
+        \
+        .display \{\
+            background-color: var(--dark);\
+            color: white;\
+            padding: 30px 20px;\
+            text-align: right;\
+        \}\
+        \
+        .previous-operand \{\
+            min-height: 24px;\
+            font-size: 16px;\
+            opacity: 0.8;\
+            margin-bottom: 5px;\
+            overflow: hidden;\
+            text-overflow: ellipsis;\
+        \}\
+        \
+        .current-operand \{\
+            min-height: 40px;\
+            font-size: 32px;\
+            font-weight: 500;\
+            overflow: hidden;\
+            text-overflow: ellipsis;\
+        \}\
+        \
+        .buttons \{\
+            display: grid;\
+            grid-template-columns: repeat(4, 1fr);\
+            gap: 1px;\
+            background-color: #e0e0e0;\
+        \}\
+        \
+        button \{\
+            border: none;\
+            outline: none;\
+            background-color: white;\
+            padding: 20px;\
+            font-size: 18px;\
+            cursor: pointer;\
+            transition: var(--transition);\
+        \}\
+        \
+        button:hover \{\
+            background-color: #f1f1f1;\
+        \}\
+        \
+        button:active \{\
+            background-color: #e0e0e0;\
+            transform: scale(0.97);\
+        \}\
+        \
+        .operator \{\
+            background-color: #f8f8f8;\
+            font-weight: bold;\
+        \}\
+        \
+        .equals \{\
+            background: linear-gradient(to right, var(--primary), var(--secondary));\
+            color: white;\
+            grid-column: span 2;\
+        \}\
+        \
+        .equals:hover \{\
+            opacity: 0.9;\
+        \}\
+        \
+        .clear, .delete \{\
+            background-color: #fff5f5;\
+        \}\
+        \
+        @media (max-width: 350px) \{\
+            .calculator \{\
+                width: 100%;\
+            \}\
+            \
+            button \{\
+                padding: 16px;\
+            \}\
+        \}\
+    </style>\
+</head>\
+<body>\
+    <div class="calculator">\
+        <div class="display">\
+            <div class="previous-operand"></div>\
+            <div class="current-operand">0</div>\
+        </div>\
+        <div class="buttons">\
+            <button class="clear">C</button>\
+            <button class="delete">
+\f1 \uc0\u9003 
+\f0 </button>\
+            <button class="operator">%</button>\
+            <button class="operator">\'f7</button>\
+            \
+            <button class="number">7</button>\
+            <button class="number">8</button>\
+            <button class="number">9</button>\
+            <button class="operator">\'d7</button>\
+            \
+            <button class="number">4</button>\
+            <button class="number">5</button>\
+            <button class="number">6</button>\
+            <button class="operator">-</button>\
+            \
+            <button class="number">1</button>\
+            <button class="number">2</button>\
+            <button class="number">3</button>\
+            <button class="operator">+</button>\
+            \
+            <button class="number">0</button>\
+            <button class="number">.</button>\
+            <button class="equals">=</button>\
+        </div>\
+    </div>\
+\
+    <script>\
+        document.addEventListener('DOMContentLoaded', () => \{\
+            const currentOperandElem = document.querySelector('.current-operand');\
+            const previousOperandElem = document.querySelector('.previous-operand');\
+            const buttons = document.querySelectorAll('button');\
+            \
+            let currentOperand = '0';\
+            let previousOperand = '';\
+            let operation = undefined;\
+            let resetCurrent = false;\
+            \
+            function updateDisplay() \{\
+                currentOperandElem.textContent = currentOperand;\
+                previousOperandElem.textContent = previousOperand;\
+            \}\
+            \
+            function clear() \{\
+                currentOperand = '0';\
+                previousOperand = '';\
+                operation = undefined;\
+                resetCurrent = false;\
+            \}\
+            \
+            function deleteDigit() \{\
+                if (currentOperand.length === 1) \{\
+                    currentOperand = '0';\
+                \} else \{\
+                    currentOperand = currentOperand.slice(0, -1);\
+                \}\
+            \}\
+            \
+            function appendNumber(number) \{\
+                if (resetCurrent) \{\
+                    currentOperand = '';\
+                    resetCurrent = false;\
+                \}\
+                \
+                if (number === '.' && currentOperand.includes('.')) return;\
+                if (currentOperand === '0' && number !== '.') \{\
+                    currentOperand = number;\
+                \} else \{\
+                    currentOperand += number;\
+                \}\
+            \}\
+            \
+            function chooseOperation(op) \{\
+                if (currentOperand === '') return;\
+                \
+                if (previousOperand !== '') \{\
+                    calculate();\
+                \}\
+                \
+                operation = op;\
+                previousOperand = `$\{currentOperand\} $\{op\}`;\
+                resetCurrent = true;\
+            \}\
+            \
+            function calculate() \{\
+                let computation;\
+                const prev = parseFloat(previousOperand);\
+                const current = parseFloat(currentOperand);\
+                \
+                if (isNaN(prev) || isNaN(current)) return;\
+                \
+                switch (operation) \{\
+                    case '+':\
+                        computation = prev + current;\
+                        break;\
+                    case '-':\
+                        computation = prev - current;\
+                        break;\
+                    case '\'d7':\
+                        computation = prev * current;\
+                        break;\
+                    case '\'f7':\
+                        if (current === 0) \{\
+                            computation = '\uc0\u1054 \u1096 \u1080 \u1073 \u1082 \u1072 ';\
+                        \} else \{\
+                            computation = prev / current;\
+                        \}\
+                        break;\
+                    case '%':\
+                        computation = prev % current;\
+                        break;\
+                    default:\
+                        return;\
+                \}\
+                \
+                currentOperand = computation.toString();\
+                operation = undefined;\
+                previousOperand = '';\
+                resetCurrent = true;\
+            \}\
+            \
+            buttons.forEach(button => \{\
+                button.addEventListener('click', () => \{\
+                    if (button.classList.contains('number')) \{\
+                        appendNumber(button.textContent);\
+                    \} else if (button.classList.contains('operator')) \{\
+                        chooseOperation(button.textContent);\
+                    \} else if (button.classList.contains('equals')) \{\
+                        calculate();\
+                    \} else if (button.classList.contains('clear')) \{\
+                        clear();\
+                    \} else if (button.classList.contains('delete')) \{\
+                        deleteDigit();\
+                    \}\
+                    \
+                    updateDisplay();\
+                \});\
+            \});\
+            \
+            // \uc0\u1048 \u1085 \u1080 \u1094 \u1080 \u1072 \u1083 \u1080 \u1079 \u1072 \u1094 \u1080 \u1103  \u1086 \u1090 \u1086 \u1073 \u1088 \u1072 \u1078 \u1077 \u1085 \u1080 \u1103 \
+            updateDisplay();\
+        \});\
+    </script>\
+</body>\
+</html>}
